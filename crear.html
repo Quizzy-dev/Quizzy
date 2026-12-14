@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crear quiz · Quizzy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<main class="ancha">
+  <header>
+    <h1><a href="index.html">Quizzy</a></h1>
+    <nav><a class="btn" href="index.html">⌂ Inicio</a></nav>
+  </header>
+
+  <h2>Crear un quiz</h2>
+  <p class="info">Escribí el título de una canción y elegí una de las sugerencias: se completan el artista, el año y el álbum. Cada ronda lleva 4 canciones.</p>
+
+  <div class="campos">
+    <label>Nombre del quiz
+      <input type="text" id="nombre" placeholder="Ej.: Pop en español" autocomplete="off">
+    </label>
+    <label>Época o descripción
+      <input type="text" id="epoca" placeholder="Ej.: 2000–2026" autocomplete="off">
+    </label>
+  </div>
+
+  <div id="rondas" class="vista"></div>
+
+  <div class="acciones">
+    <button type="button" id="agregar" class="btn">+ Agregar ronda</button>
+    <label class="btn" for="importar">Abrir un quiz existente</label>
+    <input type="file" id="importar" accept=".json,application/json" hidden>
+    <button type="button" id="borrar" class="btn">Empezar de cero</button>
+  </div>
+
+  <section class="vista" aria-labelledby="t-salida">
+    <h3 id="t-salida">Tu quiz</h3>
+    <div id="avisos" class="avisos" aria-live="polite"></div>
+    <textarea id="salida" readonly aria-label="Archivo JSON del quiz"></textarea>
+    <div class="acciones">
+      <button type="button" id="descargar" class="primario">Descargar archivo</button>
+      <button type="button" id="copiar" class="btn">Copiar texto</button>
+    </div>
+    <p id="estado" class="info" aria-live="polite"></p>
+    <ol class="pasos info">
+      <li>Descargá el archivo y guardalo en la carpeta <code>datos/</code> del proyecto.</li>
+      <li>Agregá su nombre, sin <code>.json</code>, en <code>datos/quizzes.json</code>.</li>
+      <li>Subí los cambios a GitHub y el quiz aparece en el inicio.</li>
+    </ol>
+  </section>
+</main>
+<script src="util.js"></script>
+<script src="crear.js"></script>
+</body>
+</html>
