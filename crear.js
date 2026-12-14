@@ -18,7 +18,7 @@ function guardarBorrador() {
   try { localStorage.setItem(CLAVE, JSON.stringify(quiz)); } catch (e) {}
 }
 
-/* ---------- Búsqueda en MusicBrainz (gratis, sin clave, máximo 1 consulta por segundo) ---------- */
+/* ---------- Respaldo: MusicBrainz (gratis, sin clave, máximo 1 consulta por segundo) ---------- */
 
 const ESPERA_ENTRE_CONSULTAS = 1100;
 let proximaConsulta = 0;
@@ -94,7 +94,7 @@ async function consultar(query, senal, anio) {
 }
 
 // pista = { artista, anio }: el artista (si lo escribió la persona) y el año de la ronda.
-async function buscar(texto, senal, pista) {
+async function buscarEnMusicBrainz(texto, senal, pista) {
   const intentos = [];
   if (pista.anio) intentos.push(consultaPorPrefijo(texto, pista.artista, pista.anio));
   if (pista.artista) intentos.push(consultaPorPrefijo(texto, pista.artista));
@@ -105,6 +105,70 @@ async function buscar(texto, senal, pista) {
     const lista = await consultar(q, senal, pista.anio);
     if (lista.some(x => !x.version)) return lista;  // hay una versión original: listo
     if (!respaldo.length) respaldo = lista;          // solo en vivo o remasterizadas: seguimos probando
+  }
+  return respaldo;
+}
+
+/* ---------- Búsqueda principal: iTunes (gratis, sin clave) ----------
+   Ordena por popularidad y entiende texto libre ("its my life bon jovi"),
+   así que encuentra mejor las canciones conocidas. */
+
+const ALBUM_EN_VIVO = /\b(live|en vivo|unplugged|acoustic|demo|karaoke|tribute)\b/i;
+
+function procesarItunes(resultados, anio) {
+  const grupos = new Map();
+  resultados.forEach((g, orden) => {
+    if (!g.trackName) return;
+    const x = {
+      titulo: g.trackName,
+      artista: g.artistName || '',
+      anio: (g.releaseDate || '').slice(0, 4),
+      album: g.collectionName || '',
+      nota: '',
+      orden
+    };
+    x.version = esVersion(x) || ALBUM_EN_VIVO.test(x.album);
+    const clave = norm(x.titulo) + '|' + norm(x.artista);
+    if (!grupos.has(clave)) grupos.set(clave, []);
+    grupos.get(clave).push(x);
+  });
+  const lista = [...grupos.values()].map(grupo => {
+    const originales = grupo.filter(x => !x.version);
+    const base = originales.length ? originales : grupo;
+    // La versión de la ronda (o la más antigua): suele ser el álbum original y no un recopilatorio.
+    const mejor = base.reduce((a, b) => (distancia(b, anio) < distancia(a, anio) ? b : a));
+    return Object.assign({}, mejor, { version: originales.length === 0, orden: Math.min(...grupo.map(x => x.orden)) });
+  });
+  // Primero las originales; con año, las de ese año o cercanas; y dentro de cada grupo, el orden de popularidad de iTunes.
+  const nivel = x => (!anio ? 0 : distancia(x, anio) <= 1 ? 0 : distancia(x, anio) <= 3 ? 1 : 2);
+  lista.sort((a, b) => (a.version - b.version) || (nivel(a) - nivel(b)) || (a.orden - b.orden));
+  return lista.slice(0, 8);
+}
+
+async function buscarEnItunes(texto, senal, pista) {
+  const termino = (texto + ' ' + pista.artista).trim();
+  const url = 'https://itunes.apple.com/search?media=music&entity=song&limit=50&term=' + encodeURIComponent(termino);
+  const r = await fetch(url, { signal: senal });
+  if (!r.ok) throw new Error('iTunes respondió ' + r.status);
+  return procesarItunes((await r.json()).results || [], pista.anio);
+}
+
+// Primero iTunes; si no encuentra una versión original o falla, prueba con MusicBrainz.
+async function buscar(texto, senal, pista) {
+  let respaldo = [];
+  try {
+    const lista = await buscarEnItunes(texto, senal, pista);
+    if (lista.some(x => !x.version)) return lista;
+    respaldo = lista;
+  } catch (e) {
+    if (e.name === 'AbortError') throw e;
+    console.warn('iTunes no respondió, pruebo con MusicBrainz', e);
+  }
+  try {
+    const lista = await buscarEnMusicBrainz(texto, senal, pista);
+    if (lista.length) return lista;
+  } catch (e) {
+    if (e.name === 'AbortError' || !respaldo.length) throw e;
   }
   return respaldo;
 }
