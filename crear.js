@@ -23,16 +23,63 @@ function guardarBorrador() {
 const ESPERA_ENTRE_CONSULTAS = 1100;
 let proximaConsulta = 0;
 
-// "back in bla" -> recording:(back AND in AND bla*): la última palabra se busca por prefijo,
-// así aparecen resultados mientras todavía estás escribiendo.
-function consultaPorPrefijo(texto) {
-  const palabras = texto.replace(/[+\-&|!(){}\[\]^"~*?:\\\/]/g, ' ').trim().split(/\s+/).filter(Boolean);
-  if (!palabras.length) return '';
-  const ultima = palabras.length - 1;
-  return 'recording:(' + palabras.map((p, i) => (i === ultima && p.length >= 2 ? p + '*' : p)).join(' AND ') + ')';
+const palabrasLimpias = t => t.replace(/[+\-&|!(){}\[\]^"~*?:\\\/]/g, ' ').trim().split(/\s+/).filter(Boolean);
+// La última palabra se busca por prefijo, así aparecen resultados mientras todavía escribís.
+const conPrefijo = palabras => palabras.map((p, i) => (i === palabras.length - 1 && p.length >= 2 ? p + '*' : p)).join(' AND ');
+
+// "back in bla" -> recording:(back AND in AND bla*), y opcionalmente el artista y el año.
+function consultaPorPrefijo(texto, artista = '', anio = '') {
+  const titulo = palabrasLimpias(texto);
+  if (!titulo.length) return '';
+  let q = 'recording:(' + conPrefijo(titulo) + ')';
+  const autor = palabrasLimpias(artista);
+  if (autor.length) q += ' AND artist:(' + conPrefijo(autor) + ')';
+  if (anio) q += ' AND firstreleasedate:' + anio;
+  return q;
 }
 
-async function consultar(query, senal) {
+const VERSION_RARA = /\b(live|en vivo|demo|remix|remaster(?:ed)?|acoustic|instrumental|karaoke|session|rehearsal|bootleg|mix|edit|version)\b/i;
+
+// Versiones que no son la grabación original: "(Live ...)", "- Remastered 2011" o notas como "live, 2004".
+function esVersion(x) {
+  if (VERSION_RARA.test(x.nota)) return true;
+  const resto = x.titulo.split(/[(\[]| [-–—] /).slice(1).join(' ');
+  return VERSION_RARA.test(resto);
+}
+
+// Sin año: gana el año más antiguo. Con año: gana el más cercano.
+const distancia = (x, anio) => (x.anio ? (anio ? Math.abs(Number(x.anio) - Number(anio)) : Number(x.anio)) : 9999);
+
+function procesar(grabaciones, anio) {
+  const grupos = new Map();
+  grabaciones.forEach(g => {
+    const x = {
+      titulo: g.title || '',
+      artista: (g['artist-credit'] || []).map(a => (a.name || '') + (a.joinphrase || '')).join(''),
+      anio: (g['first-release-date'] || '').slice(0, 4),
+      album: (g.releases && g.releases[0] && g.releases[0].title) || '',
+      nota: g.disambiguation || '',
+      puntaje: Number(g.score) || 0
+    };
+    const clave = norm(x.titulo) + '|' + norm(x.artista);
+    if (!grupos.has(clave)) grupos.set(clave, []);
+    grupos.get(clave).push(x);
+  });
+  const lista = [...grupos.values()].map(grupo => {
+    const originales = grupo.filter(x => !esVersion(x));
+    const base = originales.length ? originales : grupo;
+    const mejor = base.reduce((a, b) => (distancia(b, anio) < distancia(a, anio) ? b : a));
+    return Object.assign({}, mejor, {
+      puntaje: Math.max(...grupo.map(x => x.puntaje)),
+      version: originales.length === 0
+    });
+  });
+  // Primero las canciones originales; con año, las más cercanas a ese año.
+  lista.sort((a, b) => (a.version - b.version) || (anio ? distancia(a, anio) - distancia(b, anio) : 0) || b.puntaje - a.puntaje);
+  return lista.slice(0, 8);
+}
+
+async function consultar(query, senal, anio) {
   // Espera su turno sin reservarlo: si seguís escribiendo, esta consulta se cancela sin gastar tiempo.
   while (Date.now() < proximaConsulta) {
     if (senal.aborted) throw new DOMException('Cancelada', 'AbortError');
@@ -40,42 +87,35 @@ async function consultar(query, senal) {
   }
   if (senal.aborted) throw new DOMException('Cancelada', 'AbortError');
   proximaConsulta = Date.now() + ESPERA_ENTRE_CONSULTAS;
-  const url = 'https://musicbrainz.org/ws/2/recording/?fmt=json&limit=25&query=' + encodeURIComponent(query);
+  const url = 'https://musicbrainz.org/ws/2/recording/?fmt=json&limit=100&query=' + encodeURIComponent(query);
   const r = await fetch(url, { signal: senal });
   if (!r.ok) throw new Error('MusicBrainz respondió ' + r.status);
-  const grabaciones = (await r.json()).recordings || [];
-  const unicas = new Map();
-  grabaciones.forEach(g => {
-    const artista = (g['artist-credit'] || []).map(a => (a.name || '') + (a.joinphrase || '')).join('');
-    const item = {
-      titulo: g.title || '',
-      artista,
-      anio: (g['first-release-date'] || '').slice(0, 4),
-      album: (g.releases && g.releases[0] && g.releases[0].title) || ''
-    };
-    const clave = norm(item.titulo) + '|' + norm(item.artista);
-    const previo = unicas.get(clave);
-    // Si hay varias versiones, nos quedamos con la más antigua.
-    if (!previo || (item.anio && (!previo.anio || item.anio < previo.anio))) unicas.set(clave, item);
-  });
-  return [...unicas.values()].slice(0, 8);
+  return procesar((await r.json()).recordings || [], anio);
 }
 
-async function buscar(texto, senal) {
-  let lista = await consultar(consultaPorPrefijo(texto), senal);
-  // Si no hay nada, probamos con el texto tal cual (por ejemplo "título artista").
-  if (!lista.length) lista = await consultar(texto, senal);
-  return lista;
+// pista = { artista, anio }: el artista (si lo escribió la persona) y el año de la ronda.
+async function buscar(texto, senal, pista) {
+  const intentos = [];
+  if (pista.anio) intentos.push(consultaPorPrefijo(texto, pista.artista, pista.anio));
+  if (pista.artista) intentos.push(consultaPorPrefijo(texto, pista.artista));
+  intentos.push(consultaPorPrefijo(texto));
+  intentos.push(texto); // por si escribió "título artista" todo junto
+  let respaldo = [];
+  for (const q of intentos) {
+    const lista = await consultar(q, senal, pista.anio);
+    if (lista.some(x => !x.version)) return lista;  // hay una versión original: listo
+    if (!respaldo.length) respaldo = lista;          // solo en vivo o remasterizadas: seguimos probando
+  }
+  return respaldo;
 }
 
 // Abre la lista hacia arriba cuando abajo no hay lugar (por ejemplo, con el teclado del teléfono).
-function ubicar(lista, campo) {
+function ubicar(lista, primero, ultimo) {
   const vv = window.visualViewport;
   const tope = vv ? vv.offsetTop : 0;
   const alto = vv ? vv.height : window.innerHeight;
-  const r = campo.getBoundingClientRect();
-  const debajo = tope + alto - r.bottom - 12;
-  const encima = r.top - tope - 12;
+  const debajo = tope + alto - ultimo.getBoundingClientRect().bottom - 12;
+  const encima = primero.getBoundingClientRect().top - tope - 12;
   const subir = debajo < 160 && encima > debajo;
   lista.classList.toggle('arriba', subir);
   lista.style.maxHeight = Math.max(120, Math.min(256, subir ? encima : debajo)) + 'px';
@@ -85,20 +125,21 @@ function ubicar(lista, campo) {
 
 const datosExtra = c => [c.anio, c.album].filter(Boolean).join(' · ');
 
-function filaCancion(c) {
+function filaCancion(c, ronda) {
   const cancion = el('input', { type: 'text', 'aria-label': 'Canción', placeholder: 'Título de la canción', value: c.titulo, autocomplete: 'off' });
-  const artista = el('input', { type: 'text', 'aria-label': 'Artista', placeholder: 'Artista', value: c.artista, autocomplete: 'off' });
+  const artista = el('input', { type: 'text', 'aria-label': 'Artista', placeholder: 'Artista (opcional)', value: c.artista, autocomplete: 'off' });
   const extra = el('small', { class: 'mute' }, datosExtra(c));
   const sugerencias = el('ul', { class: 'sugerencias' });
   sugerencias.hidden = true;
   let espera = null;
   let controlador = null;
   let ultima = 0;
+  let artistaManual = false; // true si la persona escribió el artista (no se completó solo)
 
   const aviso = texto => {
     sugerencias.replaceChildren(el('li', { class: 'aviso' }, texto));
     sugerencias.hidden = false;
-    ubicar(sugerencias, cancion);
+    ubicar(sugerencias, cancion, artista);
   };
 
   const mostrar = lista => {
@@ -107,16 +148,18 @@ function filaCancion(c) {
       el('button', {
         type: 'button',
         onclick: () => {
-          Object.assign(c, x);
+          Object.assign(c, { titulo: x.titulo, artista: x.artista, anio: x.anio, album: x.album });
           cancion.value = x.titulo;
           artista.value = x.artista;
+          artistaManual = false;
           extra.textContent = datosExtra(c);
           sugerencias.hidden = true;
           salida();
         }
-      }, el('strong', {}, x.titulo), ' — ' + x.artista, el('small', {}, datosExtra(x))))));
+      }, el('strong', {}, x.titulo), ' — ' + x.artista,
+        el('small', {}, [x.anio, x.album, x.nota].filter(Boolean).join(' · '))))));
     sugerencias.hidden = false;
-    ubicar(sugerencias, cancion);
+    ubicar(sugerencias, cancion, artista);
   };
 
   const lanzar = async () => {
@@ -124,11 +167,13 @@ function filaCancion(c) {
     if (controlador) controlador.abort();
     const texto = cancion.value.trim();
     if (texto.length < 2) { sugerencias.hidden = true; return; }
+    const anio = (ronda.titulo.match(/\b(?:19|20)\d{2}\b/) || [''])[0]; // el año del título de la ronda
+    const pista = { artista: artistaManual ? artista.value.trim() : '', anio };
     const mio = ++ultima;
     controlador = new AbortController();
     if (sugerencias.hidden) aviso('Buscando…');
     try {
-      const lista = await buscar(texto, controlador.signal);
+      const lista = await buscar(texto, controlador.signal, pista);
       if (mio === ultima) mostrar(lista);
     } catch (e) {
       if (mio === ultima && e.name !== 'AbortError') {
@@ -138,13 +183,7 @@ function filaCancion(c) {
     }
   };
 
-  // Busca solo, a medida que escribís: no hace falta apretar Enter.
-  cancion.addEventListener('input', () => {
-    c.titulo = cancion.value;
-    c.anio = '';
-    c.album = '';
-    extra.textContent = '';
-    salida();
+  const programar = () => {
     clearTimeout(espera);
     if (cancion.value.trim().length < 2) {
       if (controlador) controlador.abort();
@@ -154,14 +193,32 @@ function filaCancion(c) {
     }
     if (sugerencias.hidden) aviso('Buscando…');
     espera = setTimeout(lanzar, 350);
+  };
+
+  // Busca solo, a medida que escribís: no hace falta apretar Enter.
+  cancion.addEventListener('input', () => {
+    c.titulo = cancion.value;
+    c.anio = '';
+    c.album = '';
+    extra.textContent = '';
+    salida();
+    programar();
   });
-  cancion.addEventListener('keydown', e => {
+  // Si escribís el artista, la búsqueda se afina.
+  artista.addEventListener('input', () => {
+    artistaManual = true;
+    c.artista = artista.value;
+    salida();
+    programar();
+  });
+  const teclas = e => {
     if (e.key === 'Escape') sugerencias.hidden = true;
     if (e.key === 'Enter') { e.preventDefault(); lanzar(); } // con Enter busca sin esperar
-  });
-  artista.addEventListener('input', () => { c.artista = artista.value; salida(); });
+  };
+  cancion.addEventListener('keydown', teclas);
+  artista.addEventListener('keydown', teclas);
 
-  return el('div', { class: 'slot' }, cancion, artista, extra, sugerencias);
+  return el('div', { class: 'slot' }, el('div', { class: 'par' }, cancion, artista, sugerencias), extra);
 }
 
 function pintarRondas() {
@@ -174,7 +231,7 @@ function pintarRondas() {
     }, 'Quitar ronda');
     return el('div', { class: 'ronda' },
       el('div', { class: 'ronda-cab' }, el('label', {}, 'Ronda ' + (ri + 1) + ': título (por ejemplo, el año)', titulo), quitar),
-      el('div', { class: 'slots' }, ...r.canciones.map(filaCancion)));
+      el('div', { class: 'slots' }, ...r.canciones.map(c => filaCancion(c, r))));
   }));
 }
 
