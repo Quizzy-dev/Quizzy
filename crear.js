@@ -18,11 +18,30 @@ function guardarBorrador() {
   try { localStorage.setItem(CLAVE, JSON.stringify(quiz)); } catch (e) {}
 }
 
-/* ---------- Búsqueda en MusicBrainz (gratis, sin clave, ~1 consulta por segundo) ---------- */
+/* ---------- Búsqueda en MusicBrainz (gratis, sin clave, máximo 1 consulta por segundo) ---------- */
 
-async function buscar(texto) {
-  const url = 'https://musicbrainz.org/ws/2/recording/?fmt=json&limit=20&query=' + encodeURIComponent(texto);
-  const r = await fetch(url);
+const ESPERA_ENTRE_CONSULTAS = 1100;
+let proximaConsulta = 0;
+
+// "back in bla" -> recording:(back AND in AND bla*): la última palabra se busca por prefijo,
+// así aparecen resultados mientras todavía estás escribiendo.
+function consultaPorPrefijo(texto) {
+  const palabras = texto.replace(/[+\-&|!(){}\[\]^"~*?:\\\/]/g, ' ').trim().split(/\s+/).filter(Boolean);
+  if (!palabras.length) return '';
+  const ultima = palabras.length - 1;
+  return 'recording:(' + palabras.map((p, i) => (i === ultima && p.length >= 2 ? p + '*' : p)).join(' AND ') + ')';
+}
+
+async function consultar(query, senal) {
+  // Espera su turno sin reservarlo: si seguís escribiendo, esta consulta se cancela sin gastar tiempo.
+  while (Date.now() < proximaConsulta) {
+    if (senal.aborted) throw new DOMException('Cancelada', 'AbortError');
+    await new Promise(r => setTimeout(r, Math.min(proximaConsulta - Date.now(), 150)));
+  }
+  if (senal.aborted) throw new DOMException('Cancelada', 'AbortError');
+  proximaConsulta = Date.now() + ESPERA_ENTRE_CONSULTAS;
+  const url = 'https://musicbrainz.org/ws/2/recording/?fmt=json&limit=25&query=' + encodeURIComponent(query);
+  const r = await fetch(url, { signal: senal });
   if (!r.ok) throw new Error('MusicBrainz respondió ' + r.status);
   const grabaciones = (await r.json()).recordings || [];
   const unicas = new Map();
@@ -42,6 +61,26 @@ async function buscar(texto) {
   return [...unicas.values()].slice(0, 8);
 }
 
+async function buscar(texto, senal) {
+  let lista = await consultar(consultaPorPrefijo(texto), senal);
+  // Si no hay nada, probamos con el texto tal cual (por ejemplo "título artista").
+  if (!lista.length) lista = await consultar(texto, senal);
+  return lista;
+}
+
+// Abre la lista hacia arriba cuando abajo no hay lugar (por ejemplo, con el teclado del teléfono).
+function ubicar(lista, campo) {
+  const vv = window.visualViewport;
+  const tope = vv ? vv.offsetTop : 0;
+  const alto = vv ? vv.height : window.innerHeight;
+  const r = campo.getBoundingClientRect();
+  const debajo = tope + alto - r.bottom - 12;
+  const encima = r.top - tope - 12;
+  const subir = debajo < 160 && encima > debajo;
+  lista.classList.toggle('arriba', subir);
+  lista.style.maxHeight = Math.max(120, Math.min(256, subir ? encima : debajo)) + 'px';
+}
+
 /* ---------- Formulario ---------- */
 
 const datosExtra = c => [c.anio, c.album].filter(Boolean).join(' · ');
@@ -53,9 +92,14 @@ function filaCancion(c) {
   const sugerencias = el('ul', { class: 'sugerencias' });
   sugerencias.hidden = true;
   let espera = null;
+  let controlador = null;
   let ultima = 0;
 
-  const aviso = texto => sugerencias.replaceChildren(el('li', { class: 'aviso' }, texto));
+  const aviso = texto => {
+    sugerencias.replaceChildren(el('li', { class: 'aviso' }, texto));
+    sugerencias.hidden = false;
+    ubicar(sugerencias, cancion);
+  };
 
   const mostrar = lista => {
     if (!lista.length) return aviso('Sin resultados. Escribí el artista a mano.');
@@ -71,8 +115,30 @@ function filaCancion(c) {
           salida();
         }
       }, el('strong', {}, x.titulo), ' — ' + x.artista, el('small', {}, datosExtra(x))))));
+    sugerencias.hidden = false;
+    ubicar(sugerencias, cancion);
   };
 
+  const lanzar = async () => {
+    clearTimeout(espera);
+    if (controlador) controlador.abort();
+    const texto = cancion.value.trim();
+    if (texto.length < 2) { sugerencias.hidden = true; return; }
+    const mio = ++ultima;
+    controlador = new AbortController();
+    if (sugerencias.hidden) aviso('Buscando…');
+    try {
+      const lista = await buscar(texto, controlador.signal);
+      if (mio === ultima) mostrar(lista);
+    } catch (e) {
+      if (mio === ultima && e.name !== 'AbortError') {
+        console.error(e);
+        aviso('No se pudo buscar ahora. Podés escribir el título y el artista a mano.');
+      }
+    }
+  };
+
+  // Busca solo, a medida que escribís: no hace falta apretar Enter.
   cancion.addEventListener('input', () => {
     c.titulo = cancion.value;
     c.anio = '';
@@ -80,21 +146,19 @@ function filaCancion(c) {
     extra.textContent = '';
     salida();
     clearTimeout(espera);
-    const texto = cancion.value.trim();
-    if (texto.length < 3) { sugerencias.hidden = true; return; }
-    espera = setTimeout(async () => {
-      const mio = ++ultima;
-      aviso('Buscando…');
-      sugerencias.hidden = false;
-      try {
-        const lista = await buscar(texto);
-        if (mio === ultima) mostrar(lista);
-      } catch (e) {
-        if (mio === ultima) aviso('No se pudo buscar ahora. Podés escribir el título y el artista a mano.');
-      }
-    }, 700);
+    if (cancion.value.trim().length < 2) {
+      if (controlador) controlador.abort();
+      ultima++;
+      sugerencias.hidden = true;
+      return;
+    }
+    if (sugerencias.hidden) aviso('Buscando…');
+    espera = setTimeout(lanzar, 350);
   });
-  cancion.addEventListener('keydown', e => { if (e.key === 'Escape') sugerencias.hidden = true; });
+  cancion.addEventListener('keydown', e => {
+    if (e.key === 'Escape') sugerencias.hidden = true;
+    if (e.key === 'Enter') { e.preventDefault(); lanzar(); } // con Enter busca sin esperar
+  });
   artista.addEventListener('input', () => { c.artista = artista.value; salida(); });
 
   return el('div', { class: 'slot' }, cancion, artista, extra, sugerencias);

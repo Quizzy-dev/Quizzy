@@ -75,6 +75,7 @@ input[type=text]:focus{border-color:var(--acc);outline:none}
 .slot{position:relative;display:grid;gap:6px;min-width:0;align-content:start}
 .slot small{min-height:1.2em}
 .sugerencias{position:absolute;top:44px;left:0;right:0;z-index:5;list-style:none;margin:0;padding:6px;background:var(--card);border:2px solid var(--acc);border-radius:12px;max-height:16rem;overflow:auto;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.sugerencias.arriba{top:auto;bottom:calc(100% + 4px)}
 .sugerencias button{width:100%;border-radius:8px;background:transparent;padding:8px 10px;display:block;overflow-wrap:anywhere}
 .sugerencias small{display:block;color:var(--mute)}
 .sugerencias .aviso{padding:8px 10px;color:var(--mute)}
