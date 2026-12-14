@@ -1,0 +1,446 @@
+{
+  "nombre": "Pop en inglés",
+  "epoca": "1980–1999",
+  "rondas": [
+    {
+      "id": "pop-1980",
+      "titulo": "1980",
+      "canciones": [
+        {
+          "titulo": "Call Me",
+          "artista": "Blondie"
+        },
+        {
+          "titulo": "Funkytown",
+          "artista": "Lipps Inc."
+        },
+        {
+          "titulo": "Upside Down",
+          "artista": "Diana Ross"
+        },
+        {
+          "titulo": "Xanadu",
+          "artista": "Olivia Newton-John"
+        }
+      ]
+    },
+    {
+      "id": "pop-1981",
+      "titulo": "1981",
+      "canciones": [
+        {
+          "titulo": "Physical",
+          "artista": "Olivia Newton-John"
+        },
+        {
+          "titulo": "Bette Davis Eyes",
+          "artista": "Kim Carnes"
+        },
+        {
+          "titulo": "Tainted Love",
+          "artista": "Soft Cell"
+        },
+        {
+          "titulo": "Don't You Want Me",
+          "artista": "The Human League"
+        }
+      ]
+    },
+    {
+      "id": "pop-1982",
+      "titulo": "1982",
+      "canciones": [
+        {
+          "titulo": "Come On Eileen",
+          "artista": "Dexys Midnight Runners"
+        },
+        {
+          "titulo": "Maneater",
+          "artista": "Hall & Oates"
+        },
+        {
+          "titulo": "Do You Really Want to Hurt Me",
+          "artista": "Culture Club"
+        },
+        {
+          "titulo": "Sexual Healing",
+          "artista": "Marvin Gaye"
+        }
+      ]
+    },
+    {
+      "id": "pop-1983",
+      "titulo": "1983",
+      "canciones": [
+        {
+          "titulo": "Billie Jean",
+          "artista": "Michael Jackson"
+        },
+        {
+          "titulo": "Girls Just Want to Have Fun",
+          "artista": "Cyndi Lauper"
+        },
+        {
+          "titulo": "Sweet Dreams",
+          "artista": "Eurythmics"
+        },
+        {
+          "titulo": "Karma Chameleon",
+          "artista": "Culture Club"
+        }
+      ]
+    },
+    {
+      "id": "pop-1984",
+      "titulo": "1984",
+      "canciones": [
+        {
+          "titulo": "Like a Virgin",
+          "artista": "Madonna"
+        },
+        {
+          "titulo": "Wake Me Up Before You Go-Go",
+          "artista": "Wham!"
+        },
+        {
+          "titulo": "What's Love Got to Do with It",
+          "artista": "Tina Turner"
+        },
+        {
+          "titulo": "Footloose",
+          "artista": "Kenny Loggins"
+        }
+      ]
+    },
+    {
+      "id": "pop-1985",
+      "titulo": "1985",
+      "canciones": [
+        {
+          "titulo": "Take On Me",
+          "artista": "a-ha"
+        },
+        {
+          "titulo": "How Will I Know",
+          "artista": "Whitney Houston"
+        },
+        {
+          "titulo": "Into the Groove",
+          "artista": "Madonna"
+        },
+        {
+          "titulo": "Part-Time Lover",
+          "artista": "Stevie Wonder"
+        }
+      ]
+    },
+    {
+      "id": "pop-1986",
+      "titulo": "1986",
+      "canciones": [
+        {
+          "titulo": "Papa Don't Preach",
+          "artista": "Madonna"
+        },
+        {
+          "titulo": "West End Girls",
+          "artista": "Pet Shop Boys"
+        },
+        {
+          "titulo": "Walk Like an Egyptian",
+          "artista": "The Bangles"
+        },
+        {
+          "titulo": "True Colors",
+          "artista": "Cyndi Lauper"
+        }
+      ]
+    },
+    {
+      "id": "pop-1987",
+      "titulo": "1987",
+      "canciones": [
+        {
+          "titulo": "I Wanna Dance with Somebody",
+          "artista": "Whitney Houston"
+        },
+        {
+          "titulo": "Faith",
+          "artista": "George Michael"
+        },
+        {
+          "titulo": "Never Gonna Give You Up",
+          "artista": "Rick Astley"
+        },
+        {
+          "titulo": "Bad",
+          "artista": "Michael Jackson"
+        }
+      ]
+    },
+    {
+      "id": "pop-1988",
+      "titulo": "1988",
+      "canciones": [
+        {
+          "titulo": "The Look",
+          "artista": "Roxette"
+        },
+        {
+          "titulo": "Straight Up",
+          "artista": "Paula Abdul"
+        },
+        {
+          "titulo": "Don't Worry, Be Happy",
+          "artista": "Bobby McFerrin"
+        },
+        {
+          "titulo": "Orinoco Flow",
+          "artista": "Enya"
+        }
+      ]
+    },
+    {
+      "id": "pop-1989",
+      "titulo": "1989",
+      "canciones": [
+        {
+          "titulo": "Like a Prayer",
+          "artista": "Madonna"
+        },
+        {
+          "titulo": "Eternal Flame",
+          "artista": "The Bangles"
+        },
+        {
+          "titulo": "Right Here Waiting",
+          "artista": "Richard Marx"
+        },
+        {
+          "titulo": "Rhythm Nation",
+          "artista": "Janet Jackson"
+        }
+      ]
+    },
+    {
+      "id": "pop-1990",
+      "titulo": "1990",
+      "canciones": [
+        {
+          "titulo": "Vogue",
+          "artista": "Madonna"
+        },
+        {
+          "titulo": "Nothing Compares 2 U",
+          "artista": "Sinéad O'Connor"
+        },
+        {
+          "titulo": "It Must Have Been Love",
+          "artista": "Roxette"
+        },
+        {
+          "titulo": "Hold On",
+          "artista": "Wilson Phillips"
+        }
+      ]
+    },
+    {
+      "id": "pop-1991",
+      "titulo": "1991",
+      "canciones": [
+        {
+          "titulo": "Black or White",
+          "artista": "Michael Jackson"
+        },
+        {
+          "titulo": "(Everything I Do) I Do It for You",
+          "artista": "Bryan Adams"
+        },
+        {
+          "titulo": "Emotions",
+          "artista": "Mariah Carey"
+        },
+        {
+          "titulo": "Unbelievable",
+          "artista": "EMF"
+        }
+      ]
+    },
+    {
+      "id": "pop-1992",
+      "titulo": "1992",
+      "canciones": [
+        {
+          "titulo": "I Will Always Love You",
+          "artista": "Whitney Houston"
+        },
+        {
+          "titulo": "End of the Road",
+          "artista": "Boyz II Men"
+        },
+        {
+          "titulo": "Rhythm Is a Dancer",
+          "artista": "Snap!"
+        },
+        {
+          "titulo": "Would I Lie to You?",
+          "artista": "Charles & Eddie"
+        }
+      ]
+    },
+    {
+      "id": "pop-1993",
+      "titulo": "1993",
+      "canciones": [
+        {
+          "titulo": "All That She Wants",
+          "artista": "Ace of Base"
+        },
+        {
+          "titulo": "Dreamlover",
+          "artista": "Mariah Carey"
+        },
+        {
+          "titulo": "What Is Love",
+          "artista": "Haddaway"
+        },
+        {
+          "titulo": "That's the Way Love Goes",
+          "artista": "Janet Jackson"
+        }
+      ]
+    },
+    {
+      "id": "pop-1994",
+      "titulo": "1994",
+      "canciones": [
+        {
+          "titulo": "All I Want for Christmas Is You",
+          "artista": "Mariah Carey"
+        },
+        {
+          "titulo": "Love Is All Around",
+          "artista": "Wet Wet Wet"
+        },
+        {
+          "titulo": "Secret",
+          "artista": "Madonna"
+        },
+        {
+          "titulo": "Saturday Night",
+          "artista": "Whigfield"
+        }
+      ]
+    },
+    {
+      "id": "pop-1995",
+      "titulo": "1995",
+      "canciones": [
+        {
+          "titulo": "Waterfalls",
+          "artista": "TLC"
+        },
+        {
+          "titulo": "Back for Good",
+          "artista": "Take That"
+        },
+        {
+          "titulo": "Fantasy",
+          "artista": "Mariah Carey"
+        },
+        {
+          "titulo": "You Are Not Alone",
+          "artista": "Michael Jackson"
+        }
+      ]
+    },
+    {
+      "id": "pop-1996",
+      "titulo": "1996",
+      "canciones": [
+        {
+          "titulo": "Wannabe",
+          "artista": "Spice Girls"
+        },
+        {
+          "titulo": "Lovefool",
+          "artista": "The Cardigans"
+        },
+        {
+          "titulo": "Un-Break My Heart",
+          "artista": "Toni Braxton"
+        },
+        {
+          "titulo": "Quit Playing Games",
+          "artista": "Backstreet Boys"
+        }
+      ]
+    },
+    {
+      "id": "pop-1997",
+      "titulo": "1997",
+      "canciones": [
+        {
+          "titulo": "MMMBop",
+          "artista": "Hanson"
+        },
+        {
+          "titulo": "Barbie Girl",
+          "artista": "Aqua"
+        },
+        {
+          "titulo": "Torn",
+          "artista": "Natalie Imbruglia"
+        },
+        {
+          "titulo": "As Long as You Love Me",
+          "artista": "Backstreet Boys"
+        }
+      ]
+    },
+    {
+      "id": "pop-1998",
+      "titulo": "1998",
+      "canciones": [
+        {
+          "titulo": "...Baby One More Time",
+          "artista": "Britney Spears"
+        },
+        {
+          "titulo": "Believe",
+          "artista": "Cher"
+        },
+        {
+          "titulo": "Frozen",
+          "artista": "Madonna"
+        },
+        {
+          "titulo": "Because of You",
+          "artista": "98 Degrees"
+        }
+      ]
+    },
+    {
+      "id": "pop-1999",
+      "titulo": "1999",
+      "canciones": [
+        {
+          "titulo": "Genie in a Bottle",
+          "artista": "Christina Aguilera"
+        },
+        {
+          "titulo": "I Want It That Way",
+          "artista": "Backstreet Boys"
+        },
+        {
+          "titulo": "Livin' la Vida Loca",
+          "artista": "Ricky Martin"
+        },
+        {
+          "titulo": "No Scrubs",
+          "artista": "TLC"
+        }
+      ]
+    }
+  ]
+}

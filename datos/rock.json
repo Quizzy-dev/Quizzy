@@ -1,0 +1,666 @@
+{
+  "nombre": "Rock clásico",
+  "epoca": "1970–1999",
+  "rondas": [
+    {
+      "id": "rock-1970",
+      "titulo": "1970",
+      "canciones": [
+        {
+          "titulo": "Paranoid",
+          "artista": "Black Sabbath"
+        },
+        {
+          "titulo": "Immigrant Song",
+          "artista": "Led Zeppelin"
+        },
+        {
+          "titulo": "All Right Now",
+          "artista": "Free"
+        },
+        {
+          "titulo": "Black Night",
+          "artista": "Deep Purple"
+        }
+      ]
+    },
+    {
+      "id": "rock-1971",
+      "titulo": "1971",
+      "canciones": [
+        {
+          "titulo": "Stairway to Heaven",
+          "artista": "Led Zeppelin"
+        },
+        {
+          "titulo": "Baba O'Riley",
+          "artista": "The Who"
+        },
+        {
+          "titulo": "Brown Sugar",
+          "artista": "The Rolling Stones"
+        },
+        {
+          "titulo": "Aqualung",
+          "artista": "Jethro Tull"
+        }
+      ]
+    },
+    {
+      "id": "rock-1972",
+      "titulo": "1972",
+      "canciones": [
+        {
+          "titulo": "Smoke on the Water",
+          "artista": "Deep Purple"
+        },
+        {
+          "titulo": "Highway Star",
+          "artista": "Deep Purple"
+        },
+        {
+          "titulo": "School's Out",
+          "artista": "Alice Cooper"
+        },
+        {
+          "titulo": "Tumbling Dice",
+          "artista": "The Rolling Stones"
+        }
+      ]
+    },
+    {
+      "id": "rock-1973",
+      "titulo": "1973",
+      "canciones": [
+        {
+          "titulo": "Free Bird",
+          "artista": "Lynyrd Skynyrd"
+        },
+        {
+          "titulo": "La Grange",
+          "artista": "ZZ Top"
+        },
+        {
+          "titulo": "Dream On",
+          "artista": "Aerosmith"
+        },
+        {
+          "titulo": "20th Century Boy",
+          "artista": "T. Rex"
+        }
+      ]
+    },
+    {
+      "id": "rock-1974",
+      "titulo": "1974",
+      "canciones": [
+        {
+          "titulo": "Sweet Home Alabama",
+          "artista": "Lynyrd Skynyrd"
+        },
+        {
+          "titulo": "Killer Queen",
+          "artista": "Queen"
+        },
+        {
+          "titulo": "Rebel Rebel",
+          "artista": "David Bowie"
+        },
+        {
+          "titulo": "You Ain't Seen Nothing Yet",
+          "artista": "Bachman-Turner Overdrive"
+        }
+      ]
+    },
+    {
+      "id": "rock-1975",
+      "titulo": "1975",
+      "canciones": [
+        {
+          "titulo": "Kashmir",
+          "artista": "Led Zeppelin"
+        },
+        {
+          "titulo": "Rock and Roll All Nite",
+          "artista": "Kiss"
+        },
+        {
+          "titulo": "T.N.T.",
+          "artista": "AC/DC"
+        },
+        {
+          "titulo": "Sweet Emotion",
+          "artista": "Aerosmith"
+        }
+      ]
+    },
+    {
+      "id": "rock-1976",
+      "titulo": "1976",
+      "canciones": [
+        {
+          "titulo": "Detroit Rock City",
+          "artista": "Kiss"
+        },
+        {
+          "titulo": "The Boys Are Back in Town",
+          "artista": "Thin Lizzy"
+        },
+        {
+          "titulo": "Carry On Wayward Son",
+          "artista": "Kansas"
+        },
+        {
+          "titulo": "More Than a Feeling",
+          "artista": "Boston"
+        }
+      ]
+    },
+    {
+      "id": "rock-1977",
+      "titulo": "1977",
+      "canciones": [
+        {
+          "titulo": "Barracuda",
+          "artista": "Heart"
+        },
+        {
+          "titulo": "We Will Rock You",
+          "artista": "Queen"
+        },
+        {
+          "titulo": "Whole Lotta Rosie",
+          "artista": "AC/DC"
+        },
+        {
+          "titulo": "Bat Out of Hell",
+          "artista": "Meat Loaf"
+        }
+      ]
+    },
+    {
+      "id": "rock-1978",
+      "titulo": "1978",
+      "canciones": [
+        {
+          "titulo": "Runnin' with the Devil",
+          "artista": "Van Halen"
+        },
+        {
+          "titulo": "Hold the Line",
+          "artista": "Toto"
+        },
+        {
+          "titulo": "Sultans of Swing",
+          "artista": "Dire Straits"
+        },
+        {
+          "titulo": "Kill the King",
+          "artista": "Rainbow"
+        }
+      ]
+    },
+    {
+      "id": "rock-1979",
+      "titulo": "1979",
+      "canciones": [
+        {
+          "titulo": "Highway to Hell",
+          "artista": "AC/DC"
+        },
+        {
+          "titulo": "Overkill",
+          "artista": "Motörhead"
+        },
+        {
+          "titulo": "Dance the Night Away",
+          "artista": "Van Halen"
+        },
+        {
+          "titulo": "Since You Been Gone",
+          "artista": "Rainbow"
+        }
+      ]
+    },
+    {
+      "id": "rock-1980",
+      "titulo": "1980",
+      "canciones": [
+        {
+          "titulo": "Back in Black",
+          "artista": "AC/DC"
+        },
+        {
+          "titulo": "Bad Reputation",
+          "artista": "Joan Jett"
+        },
+        {
+          "titulo": "Crazy Train",
+          "artista": "Ozzy Osbourne"
+        },
+        {
+          "titulo": "Breaking the Law",
+          "artista": "Judas Priest"
+        }
+      ]
+    },
+    {
+      "id": "rock-1981",
+      "titulo": "1981",
+      "canciones": [
+        {
+          "titulo": "Start Me Up",
+          "artista": "The Rolling Stones"
+        },
+        {
+          "titulo": "For Those About to Rock",
+          "artista": "AC/DC"
+        },
+        {
+          "titulo": "Tom Sawyer",
+          "artista": "Rush"
+        },
+        {
+          "titulo": "Don't Stop Believin'",
+          "artista": "Journey"
+        }
+      ]
+    },
+    {
+      "id": "rock-1982",
+      "titulo": "1982",
+      "canciones": [
+        {
+          "titulo": "Eye of the Tiger",
+          "artista": "Survivor"
+        },
+        {
+          "titulo": "I Love Rock 'n Roll",
+          "artista": "Joan Jett"
+        },
+        {
+          "titulo": "The Number of the Beast",
+          "artista": "Iron Maiden"
+        },
+        {
+          "titulo": "You've Got Another Thing Comin'",
+          "artista": "Judas Priest"
+        }
+      ]
+    },
+    {
+      "id": "rock-1983",
+      "titulo": "1983",
+      "canciones": [
+        {
+          "titulo": "Photograph",
+          "artista": "Def Leppard"
+        },
+        {
+          "titulo": "Holy Diver",
+          "artista": "Dio"
+        },
+        {
+          "titulo": "Rebel Yell",
+          "artista": "Billy Idol"
+        },
+        {
+          "titulo": "Gimme All Your Lovin'",
+          "artista": "ZZ Top"
+        }
+      ]
+    },
+    {
+      "id": "rock-1984",
+      "titulo": "1984",
+      "canciones": [
+        {
+          "titulo": "Jump",
+          "artista": "Van Halen"
+        },
+        {
+          "titulo": "Rock You Like a Hurricane",
+          "artista": "Scorpions"
+        },
+        {
+          "titulo": "2 Minutes to Midnight",
+          "artista": "Iron Maiden"
+        },
+        {
+          "titulo": "We're Not Gonna Take It",
+          "artista": "Twisted Sister"
+        }
+      ]
+    },
+    {
+      "id": "rock-1985",
+      "titulo": "1985",
+      "canciones": [
+        {
+          "titulo": "Money for Nothing",
+          "artista": "Dire Straits"
+        },
+        {
+          "titulo": "Tears Are Falling",
+          "artista": "Kiss"
+        },
+        {
+          "titulo": "Smokin' in the Boys Room",
+          "artista": "Mötley Crüe"
+        },
+        {
+          "titulo": "Lay It Down",
+          "artista": "Ratt"
+        }
+      ]
+    },
+    {
+      "id": "rock-1986",
+      "titulo": "1986",
+      "canciones": [
+        {
+          "titulo": "Livin' on a Prayer",
+          "artista": "Bon Jovi"
+        },
+        {
+          "titulo": "Master of Puppets",
+          "artista": "Metallica"
+        },
+        {
+          "titulo": "The Final Countdown",
+          "artista": "Europe"
+        },
+        {
+          "titulo": "Walk This Way",
+          "artista": "Run-DMC y Aerosmith"
+        }
+      ]
+    },
+    {
+      "id": "rock-1987",
+      "titulo": "1987",
+      "canciones": [
+        {
+          "titulo": "Sweet Child O' Mine",
+          "artista": "Guns N' Roses"
+        },
+        {
+          "titulo": "Here I Go Again",
+          "artista": "Whitesnake"
+        },
+        {
+          "titulo": "Girls, Girls, Girls",
+          "artista": "Mötley Crüe"
+        },
+        {
+          "titulo": "Pour Some Sugar on Me",
+          "artista": "Def Leppard"
+        }
+      ]
+    },
+    {
+      "id": "rock-1988",
+      "titulo": "1988",
+      "canciones": [
+        {
+          "titulo": "One",
+          "artista": "Metallica"
+        },
+        {
+          "titulo": "Bad Medicine",
+          "artista": "Bon Jovi"
+        },
+        {
+          "titulo": "Nothin' but a Good Time",
+          "artista": "Poison"
+        },
+        {
+          "titulo": "Finish What Ya Started",
+          "artista": "Van Halen"
+        }
+      ]
+    },
+    {
+      "id": "rock-1989",
+      "titulo": "1989",
+      "canciones": [
+        {
+          "titulo": "Dr. Feelgood",
+          "artista": "Mötley Crüe"
+        },
+        {
+          "titulo": "Love in an Elevator",
+          "artista": "Aerosmith"
+        },
+        {
+          "titulo": "Youth Gone Wild",
+          "artista": "Skid Row"
+        },
+        {
+          "titulo": "Poison",
+          "artista": "Alice Cooper"
+        }
+      ]
+    },
+    {
+      "id": "rock-1990",
+      "titulo": "1990",
+      "canciones": [
+        {
+          "titulo": "Thunderstruck",
+          "artista": "AC/DC"
+        },
+        {
+          "titulo": "Wind of Change",
+          "artista": "Scorpions"
+        },
+        {
+          "titulo": "Painkiller",
+          "artista": "Judas Priest"
+        },
+        {
+          "titulo": "Cherry Pie",
+          "artista": "Warrant"
+        }
+      ]
+    },
+    {
+      "id": "rock-1991",
+      "titulo": "1991",
+      "canciones": [
+        {
+          "titulo": "Enter Sandman",
+          "artista": "Metallica"
+        },
+        {
+          "titulo": "You Could Be Mine",
+          "artista": "Guns N' Roses"
+        },
+        {
+          "titulo": "No More Tears",
+          "artista": "Ozzy Osbourne"
+        },
+        {
+          "titulo": "Right Now",
+          "artista": "Van Halen"
+        }
+      ]
+    },
+    {
+      "id": "rock-1992",
+      "titulo": "1992",
+      "canciones": [
+        {
+          "titulo": "Symphony of Destruction",
+          "artista": "Megadeth"
+        },
+        {
+          "titulo": "Fear of the Dark",
+          "artista": "Iron Maiden"
+        },
+        {
+          "titulo": "Keep the Faith",
+          "artista": "Bon Jovi"
+        },
+        {
+          "titulo": "Remedy",
+          "artista": "The Black Crowes"
+        }
+      ]
+    },
+    {
+      "id": "rock-1993",
+      "titulo": "1993",
+      "canciones": [
+        {
+          "titulo": "Cryin'",
+          "artista": "Aerosmith"
+        },
+        {
+          "titulo": "Are You Gonna Go My Way",
+          "artista": "Lenny Kravitz"
+        },
+        {
+          "titulo": "Big Gun",
+          "artista": "AC/DC"
+        },
+        {
+          "titulo": "Mary Jane's Last Dance",
+          "artista": "Tom Petty"
+        }
+      ]
+    },
+    {
+      "id": "rock-1994",
+      "titulo": "1994",
+      "canciones": [
+        {
+          "titulo": "You Got Me Rocking",
+          "artista": "The Rolling Stones"
+        },
+        {
+          "titulo": "Love Is Strong",
+          "artista": "The Rolling Stones"
+        },
+        {
+          "titulo": "Blind Man",
+          "artista": "Aerosmith"
+        },
+        {
+          "titulo": "Take It Back",
+          "artista": "Pink Floyd"
+        }
+      ]
+    },
+    {
+      "id": "rock-1995",
+      "titulo": "1995",
+      "canciones": [
+        {
+          "titulo": "Hard as a Rock",
+          "artista": "AC/DC"
+        },
+        {
+          "titulo": "Perry Mason",
+          "artista": "Ozzy Osbourne"
+        },
+        {
+          "titulo": "Can't Stop Lovin' You",
+          "artista": "Van Halen"
+        },
+        {
+          "titulo": "This Ain't a Love Song",
+          "artista": "Bon Jovi"
+        }
+      ]
+    },
+    {
+      "id": "rock-1996",
+      "titulo": "1996",
+      "canciones": [
+        {
+          "titulo": "Until It Sleeps",
+          "artista": "Metallica"
+        },
+        {
+          "titulo": "Humans Being",
+          "artista": "Van Halen"
+        },
+        {
+          "titulo": "Test for Echo",
+          "artista": "Rush"
+        },
+        {
+          "titulo": "Virus",
+          "artista": "Iron Maiden"
+        }
+      ]
+    },
+    {
+      "id": "rock-1997",
+      "titulo": "1997",
+      "canciones": [
+        {
+          "titulo": "The Memory Remains",
+          "artista": "Metallica"
+        },
+        {
+          "titulo": "Falling in Love (Is Hard on the Knees)",
+          "artista": "Aerosmith"
+        },
+        {
+          "titulo": "Anybody Seen My Baby?",
+          "artista": "The Rolling Stones"
+        },
+        {
+          "titulo": "Back on Earth",
+          "artista": "Ozzy Osbourne"
+        }
+      ]
+    },
+    {
+      "id": "rock-1998",
+      "titulo": "1998",
+      "canciones": [
+        {
+          "titulo": "Psycho Circus",
+          "artista": "Kiss"
+        },
+        {
+          "titulo": "Turn the Page",
+          "artista": "Metallica"
+        },
+        {
+          "titulo": "The Angel and the Gambler",
+          "artista": "Iron Maiden"
+        },
+        {
+          "titulo": "Without You",
+          "artista": "Van Halen"
+        }
+      ]
+    },
+    {
+      "id": "rock-1999",
+      "titulo": "1999",
+      "canciones": [
+        {
+          "titulo": "Promises",
+          "artista": "Def Leppard"
+        },
+        {
+          "titulo": "Heavy",
+          "artista": "Collective Soul"
+        },
+        {
+          "titulo": "American Woman",
+          "artista": "Lenny Kravitz"
+        },
+        {
+          "titulo": "Lit Up",
+          "artista": "Buckcherry"
+        }
+      ]
+    }
+  ]
+}
